@@ -11,25 +11,24 @@ The syntax for variables is %{variablename}.
 
 A variable name is either
 -  a member in the torrent response object from the server.
-    - See: [The Transmission RPC spec](rpc-spec) in the 'torrent-get' section.
+    - See: [The Transmission RPC spec](https://trac.transmissionbt.com/browser/trunk/extras/rpc-spec.txt) in the 'torrent-get' section.
     - Examples: `%{full-path}` `%{name}` `%{path}` `%{hash}` `%{id}` `%{downloadDir}`
-
 
 - profile configuration.
     - See: a profile object in the config file. This is typically ~/.config/transmission-remote-gtk/config.json on UNIX, and C:\Users\USER\Local Settings\Application Data\transmission-remote-gtk on Windows.
     - Examples: `%{hostname}` `%{profile-name}`
 
 - something in the latest session-get response (remote settings).*
-    - See [The Transmission RPC spec](rpc-spec) in the 'session-get' section.
+    - See [The Transmission RPC spec](https://trac.transmissionbt.com/browser/trunk/extras/rpc-spec.txt) in the 'session-get' section.
     - Examples: `%{download-dir}`
 
-# Repeaters
-If you would like to execute with multiple torrents in the arguments, set a repeater field in square brackets after the variable. For example:
+# Delimiters
+If you would like to execute with multiple torrents in the arguments, set a delimiter in square brackets after the variable. For example, this will pass each ID as a separate argument (because it is separated by spaces). Or you could use a comma in the square brackets, to get a single argument where the IDs are separated by commas).
 ```
     konsole -e ssh -t server.domain bash -i ~/bin/tmr-ssh.sh %{id}[ ]
 ```
 # Pull script
-[An example script which uses this feature to download one or more torrents using rsync.](tpull.sh)
+[An example script which uses this feature to download one or more torrents using rsync.](https://github.com/ajf8/transmission-remote-gtk/blob/master/extra/tpull.sh)
 
 # Examples
 - `dolphin 'sftp://${hostname}%{full-path}'`
@@ -37,6 +36,3 @@ If you would like to execute with multiple torrents in the arguments, set a repe
 - `konsole -e ssh -t server.domain bash -i ~/bin/tmr-ssh.sh %{id}[ ]`
 - `transmission-remote %{hostname}:%{port} -n %{username}:%{password} -t %{id} --move /home/ajf88/test`
 - `sh -c "transmission-remote %{hostname} -t %{id} -i | grep -ioE '(https?://|www\.).*' | xargs xdg-open"`
-
-[rpc-spec]: https://trac.transmissionbt.com/browser/trunk/extras/rpc-spec.txt
-[tpull.sh]: https://github.com/ajf8/transmission-remote-gtk/blob/master/extra/tpull.sh
