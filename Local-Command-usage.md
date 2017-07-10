@@ -12,7 +12,7 @@ The syntax for variables is %{variablename}.
 A variable name is either
 -  a member in the torrent response object from the server.
     - See: [The Transmission RPC spec](https://trac.transmissionbt.com/browser/trunk/extras/rpc-spec.txt) in the 'torrent-get' section.
-    - Examples: `%{full-path}` `%{name}` `%{path}` `%{hash}` `%{id}` `%{downloadDir}`
+    - Examples: `%{full-path}` `%{name}` `%{hash}` `%{id}` `%{downloadDir}`
 
 - profile configuration.
     - See: a profile object in the config file. This is typically ~/.config/transmission-remote-gtk/config.json on UNIX, and C:\Users\USER\Local Settings\Application Data\transmission-remote-gtk on Windows.
