@@ -11,7 +11,7 @@ The syntax for variables is %{variablename}.
 
 A variable name is either
 -  a member in the torrent response object from the server.
-    - See: [The Transmission RPC spec](https://trac.transmissionbt.com/browser/trunk/extras/rpc-spec.txt) in the 'torrent-get' section.
+    - See: [The Transmission RPC spec](https://trac.transmissionbt.com/browser/trunk/extras/rpc-spec.md) in the 'torrent-get' section.
     - Examples: `%{full-path}` `%{name}` `%{hash}` `%{id}` `%{downloadDir}`
 
 - profile configuration.
