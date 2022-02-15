@@ -25,7 +25,7 @@ This project contains a lot of monotonous code duplication of things that could 
 ### Keep RPC methods/fields up to date with Transmission
 Upstream has had a few RPC changes, this project should always strive to support 100% of transmission's RPC
 
-See [`rcp-spec.md`](https://github.com/transmission/transmission/blob/main/extras/rpc-spec.md)
+See [`rpc-spec.md`](https://github.com/transmission/transmission/blob/main/extras/rpc-spec.md)
 
 ## Misc. Refactors
 Below are things that are not major things, but will also help overall maintainibilty and code quality. This is not an all inclusive
