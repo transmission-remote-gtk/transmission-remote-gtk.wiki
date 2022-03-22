@@ -31,7 +31,7 @@ If you would like to execute with multiple torrents in the arguments, set a deli
 [An example script which uses this feature to download one or more torrents using rsync.](https://github.com/ajf8/transmission-remote-gtk/blob/master/extra/tpull.sh)
 
 # Examples
-- `dolphin 'sftp://${hostname}%{full-path}'`
+- `dolphin 'sftp://%{hostname}%{full-path}'`
 - `konsole -e ssh -t server.domain bash -i ~/bin/tmr-ssh.sh %{id}`
 - `konsole -e ssh -t server.domain bash -i ~/bin/tmr-ssh.sh %{id}[ ]`
 - `transmission-remote %{hostname}:%{port} -n %{username}:%{password} -t %{id} --move /home/ajf88/test`
