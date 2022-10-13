@@ -42,18 +42,7 @@ Right now, trg uses `-DGLIB_VERSION_MIN_REQUIRED` and `-DGLIB_VERSION_MAX_ALLOWE
 ```
 
 Ideally, these deprecated usages should be removed to make future changes easier.
-### Re-write `TrgClient` to use libsoup
-Right now trg uses libcurl with a threadpool to handle requests, but this is not really optimal. The threadpool adds a lot of overhead
-and it uses curl's easy API, which is not designed to be used like this and does not internally re-use connections easily.
 
-Libsoup is advantageous for a couple reasons
- - based on glib/gobject: integrates well with both libraries
- - Has a relatively easy to use async API, which integrates with glib's mainloop well
- - supports http2 and multiplexing
- - would make it possible to drop libproxy as a direct dep, while maintaining proxy support
- - if unix socket support is merged into transmission, libsoup would support that as well
-
-See also: [#147](https://github.com/transmission-remote-gtk/transmission-remote-gtk/issues/147)
 
 ### Make `TrgStateSelector` more flexible
 `TrgStateSelector` is responsible for filtering torrents by directory, status, and tracker. Currently it depends on a couple of options such as "Directories First", "Show Trackers", and "Show Directories". The code has a bunch of if/else paths to figure out what to do if one or more of these options is configured. This works well if Trackers/Directories are all you care about, but now Labels exist, and `TrgStateSelector` would be a great place to add them. 
