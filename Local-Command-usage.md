@@ -36,3 +36,4 @@ If you would like to execute with multiple torrents in the arguments, set a deli
 - `konsole -e ssh -t server.domain bash -i ~/bin/tmr-ssh.sh %{id}[ ]`
 - `transmission-remote %{hostname}:%{port} -n %{username}:%{password} -t %{id} --move /home/ajf88/test`
 - `sh -c "transmission-remote %{hostname} -t %{id} -i | grep -ioE '(https?://|www\.).*' | xargs xdg-open"`
+- `sh -c "echo %{full-path} | sed 's/\/home\/username/smb:\/\/hostname\/sharename/' | xargs -0 xdg-open"`
